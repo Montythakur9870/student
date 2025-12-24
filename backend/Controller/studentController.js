@@ -1,7 +1,5 @@
-const Student = require('../Model/studentModel'); // Ensure path is correct
+const Student = require('../Model/studentModel'); 
 const bcrypt = require('bcryptjs');
-
-// GET ALL
 exports.getAllStudents = async (req, res) => {
     try {
         const students = await Student.find().select('-password');
@@ -11,7 +9,6 @@ exports.getAllStudents = async (req, res) => {
     }
 };
 
-// CREATE / BULK ADD
 exports.createSaveStudent = async (req, res) => {
     try {
         const students = req.body;
@@ -19,18 +16,13 @@ exports.createSaveStudent = async (req, res) => {
             return res.status(400).json({ message: 'Invalid student data' });
         }
 
-        // Generate hash once for efficiency
         const defaultPassword = '12345678';
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(defaultPassword, salt);
-
-        // Add password to all student objects
         const studentsWithHash = students.map(s => ({
             ...s,
             password: hashedPassword
         }));
-
-        // InsertMany bypasses the 'pre-save' hook in some versions, so manual hash above is good
         await Student.insertMany(studentsWithHash);
         res.status(201).json({ message: "Students added successfully", data: students });
     } catch (error) {
@@ -38,7 +30,6 @@ exports.createSaveStudent = async (req, res) => {
     }
 };
 
-// LOGIN
 exports.loginStudent = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -54,7 +45,6 @@ exports.loginStudent = async (req, res) => {
     }
 };
 
-// UPDATE
 exports.updateStudent = async (req, res) => {
     try {
         const { id } = req.params; // Get ID from params
@@ -69,7 +59,6 @@ exports.updateStudent = async (req, res) => {
     }
 };
 
-// DELETE
 exports.deleteStudent = async (req, res) => {
     try {
         const { id } = req.params;

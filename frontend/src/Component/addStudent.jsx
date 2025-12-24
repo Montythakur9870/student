@@ -3,7 +3,6 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 function AddStudent() {
-  // Start with 4 empty rows to match the image
   const [rows, setRows] = useState([
     { name: '', email: '', mobile: '', age: '' },
   ]);
@@ -21,7 +20,6 @@ function AddStudent() {
   };
 
   const saveAll = async () => {
-    // Filter out completely empty rows before sending
     const validRows = rows.filter(r => r.name && r.email);
     if(validRows.length === 0) {
         alert("Please fill at least one row");
@@ -32,7 +30,7 @@ function AddStudent() {
       const response = await axios.post('http://localhost:5000/api/students', validRows);
       if (response.status === 201) {
         alert('Students saved successfully');
-        navigate('/list'); // Go back to list after save
+        navigate('/list'); 
       }
     } catch (error) {
       console.error(error);

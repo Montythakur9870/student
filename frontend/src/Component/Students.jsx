@@ -22,18 +22,15 @@ function StudentList() {
     }
   };
 
-  // Start Editing a Row
   const handleEditClick = (student) => {
     setEditId(student._id);
     setEditFormData(student);
   };
 
-  // Handle Input Change in Edit Mode
   const handleEditChange = (e) => {
     setEditFormData({ ...editFormData, [e.target.name]: e.target.value });
   };
 
-  // Save Edited Row
   const handleSaveClick = async () => {
     try {
       await axios.put(`http://localhost:5000/api/students/${editId}`, editFormData);
@@ -44,7 +41,6 @@ function StudentList() {
     }
   };
 
-  // Delete Row
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete?")) {
       try {
@@ -56,11 +52,7 @@ function StudentList() {
     }
   };
 
-  // ... inside StudentList component
-
-  // Filter based on search (SAFE VERSION)
   const filteredStudents = students.filter(s => {
-    // safeName will be "" if s.name is undefined/null
     const safeName = (s.name || "").toLowerCase(); 
     const safeEmail = (s.email || "").toLowerCase();
     const searchTerm = search.toLowerCase();
@@ -68,7 +60,7 @@ function StudentList() {
     return safeName.includes(searchTerm) || safeEmail.includes(searchTerm);
   });
 
-  // ... return (...)
+
 
   return (
     <div style={{ padding: '20px' }}>
@@ -98,28 +90,28 @@ function StudentList() {
             <tr key={student._id}>
               <td><input type="checkbox" /></td>
               
-              {/* Name Field */}
+          
               <td>
                 {editId === student._id ? (
                   <input name="name" value={editFormData.name} onChange={handleEditChange} />
                 ) : (student.name)}
               </td>
 
-              {/* Email Field */}
+             
               <td>
                 {editId === student._id ? (
                   <input name="email" value={editFormData.email} onChange={handleEditChange} />
                 ) : (student.email)}
               </td>
 
-              {/* Mobile Field */}
+             
               <td>
                 {editId === student._id ? (
                   <input name="mobile" value={editFormData.mobile} onChange={handleEditChange} />
                 ) : (student.mobile)}
               </td>
 
-               {/* Age Field */}
+          
                <td>
                 {editId === student._id ? (
                   <input name="age" value={editFormData.age} onChange={handleEditChange} />

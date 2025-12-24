@@ -16,7 +16,7 @@ const studentSchema = new mongoose.Schema({
     required: true,
   },
   mobile: {
-    type: Number, // Changed to Number based on your schema, though String is often safer for phones
+    type: Number, 
     required: true,
   },
   age: {
@@ -25,7 +25,6 @@ const studentSchema = new mongoose.Schema({
   },
 }, { timestamps: true });
 
-// Password hashing hook
 studentSchema.pre('save', async function(next) {
   if (!this.isModified('password')) return next();
   const salt = await bcrypt.genSalt(10);
@@ -34,6 +33,4 @@ studentSchema.pre('save', async function(next) {
 });
 
 const Student = mongoose.model('Student', studentSchema);
-
-// --- THIS LINE IS CRITICAL ---
 module.exports = Student;

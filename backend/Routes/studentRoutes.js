@@ -6,7 +6,7 @@ const {
     loginStudent, 
     updateStudent, 
     deleteStudent 
-} = require('../Controller/studentController'); // Check this path matches your folder structure
+} = require('../Controller/studentController'); 
 
 router.get('/', getAllStudents);
 router.post('/', createSaveStudent);
